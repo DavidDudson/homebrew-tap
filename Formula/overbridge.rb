@@ -7,18 +7,18 @@ class Overbridge < Formula
   stable do
     on_macos do
       depends_on arch: :arm64
-      url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.12/overbridge-v2026.12.12-aarch64-darwin.tar.gz"
-      sha256 "03232e2a404669704c6fbabf4f5ca229cff58754efe637aaf3986dd932841130"
+      url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.13/overbridge-v2026.12.13-aarch64-darwin.tar.gz"
+      sha256 "b6b06156c80644b0e093eabf10f22864b0d6ddd21842037a295e26875292f2db"
     end
 
     on_linux do
       on_arm do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.12/overbridge-v2026.12.12-aarch64-linux.tar.gz"
-        sha256 "16bd745e497f236d237cf9adc9757a6640e7cd761d0d5544fd97ec85975ef7b5"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.13/overbridge-v2026.12.13-aarch64-linux.tar.gz"
+        sha256 "f80e61209105248afbbf467e3a2bc2a58b893b1344215e45779b2181671eee40"
       end
       on_intel do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.12/overbridge-v2026.12.12-x86_64-linux.tar.gz"
-        sha256 "07dfff144f17cd171c53ce9cc9573eb47857248509aa8048e70f2046c328de9e"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.13/overbridge-v2026.12.13-x86_64-linux.tar.gz"
+        sha256 "c1b19e982d2d6833a3f8c3cf1d849fefead92a7ae0bec77cb7ba6e26723f2d21"
       end
     end
   end
@@ -55,7 +55,7 @@ class Overbridge < Formula
       Add to your shell profile, so generated hooks call the right command:
         export OVERBRIDGE_SELF=overbridge
 
-      Upgrade with `brew upgrade overbridge`, then restart running Claude sessions.
+      Upgrade with `overbridge upgrade`, then restart running Claude sessions.
       Intel Macs have no release archive: `brew install --HEAD overbridge` builds from source.
     EOS
   end
