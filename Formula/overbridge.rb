@@ -3,22 +3,22 @@ class Overbridge < Formula
   homepage "https://github.com/DavidDudson/overbridge"
   license "GPL-3.0-or-later"
 
-  # The release archives hold ob, obd and ob-hook beside share/overbridge. Intel Macs have no archive: use --HEAD.
+  # The release archives hold ob, obd, ob-hook and ob-gui beside share/overbridge. Intel Macs have no archive: use --HEAD.
   stable do
     on_macos do
       depends_on arch: :arm64
-      url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.67/overbridge-v2026.12.67-aarch64-darwin.tar.gz"
-      sha256 "a85ad113fc5bf22b119a4a4ee6f69e5cfe635e27a783353bf7564efdc6be1e4d"
+      url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.70/overbridge-v2026.12.70-aarch64-darwin.tar.gz"
+      sha256 "38b2558fb6750d117f788977251cf9305777e57fa87b9608a3fc0f905fee5416"
     end
 
     on_linux do
       on_arm do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.67/overbridge-v2026.12.67-aarch64-linux.tar.gz"
-        sha256 "8fe14d9f46a5f6ab41e44ee89efb0851b92904f40165c074a6a6ff456cb51847"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.70/overbridge-v2026.12.70-aarch64-linux.tar.gz"
+        sha256 "b299f0275978104791d9456d2ed90edb8a994bf2cd201e3fe947857a8a200fae"
       end
       on_intel do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.67/overbridge-v2026.12.67-x86_64-linux.tar.gz"
-        sha256 "c4be2beb0e4cdb650228f04f151729fe852aca34529f079be14080725381b691"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.70/overbridge-v2026.12.70-x86_64-linux.tar.gz"
+        sha256 "40d83198f79f27071b014cf12b65434cec3bfdbb09ae687a99985f894d814bb9"
       end
     end
   end
@@ -26,6 +26,9 @@ class Overbridge < Formula
   head do
     url "https://github.com/DavidDudson/overbridge.git", branch: "main"
     depends_on "rust" => :build
+    on_macos do
+      depends_on "cmake" => :build
+    end
   end
 
   depends_on "gh"
@@ -36,6 +39,11 @@ class Overbridge < Formula
       ENV["OVERBRIDGE_VERSION"] = "HEAD"
       %w[ob obd ob-hook].each do |name|
         system "cargo", "install", *std_cargo_args(root: libexec, path: "crates/#{name}")
+      end
+      # Linux needs the window's development libraries, so a HEAD install builds it on macOS only.
+      if OS.mac?
+        system "cargo", "install", "--features", "gpui_platform/runtime_shaders",
+               *std_cargo_args(root: libexec, path: "crates/ob-gui")
       end
       (libexec/"share/overbridge").install ".claude-plugin", "plugin", "plugin-review", "mods",
                                            "config.schema.json", "overbridge.schema.json"
@@ -48,6 +56,7 @@ class Overbridge < Formula
     # The binaries find share/overbridge from the real path of the overbridge command, so keep the folder whole.
     %w[ob obd ob-hook].each { |name| bin.install_symlink dir/name }
     bin.install_symlink dir/"ob" => "overbridge"
+    bin.install_symlink dir/"ob-gui" if (dir/"ob-gui").exist?
   end
 
   def caveats
@@ -56,7 +65,10 @@ class Overbridge < Formula
         export OVERBRIDGE_SELF=overbridge
 
       Upgrade with `overbridge upgrade`, then restart running Claude sessions.
+      `overbridge gui` opens the window. On Linux it loads the system's Wayland or X11, xkbcommon,
+      fontconfig, freetype and Vulkan libraries.
       Intel Macs have no release archive: `brew install --HEAD overbridge` builds from source.
+      A --HEAD install on Linux has no window.
     EOS
   end
 
