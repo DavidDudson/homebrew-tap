@@ -3,22 +3,22 @@ class Overbridge < Formula
   homepage "https://github.com/DavidDudson/overbridge"
   license "GPL-3.0-or-later"
 
-  # The release archives hold ob, obd, ob-hook and ob-gui beside share/overbridge. Intel Macs have no archive: use --HEAD.
+  # Release archives hold ob, obd, ob-hook and ob-gui beside share/overbridge. Intel Macs have no archive: use --HEAD.
   stable do
     on_macos do
       depends_on arch: :arm64
-      url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.73/overbridge-v2026.12.73-aarch64-darwin.tar.gz"
-      sha256 "12bd7ade27bf14b2e365c538da3e61e4b86ccb1a6dc13f4ab771b739ccfb9e22"
+      url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.74/overbridge-v2026.12.74-aarch64-darwin.tar.gz"
+      sha256 "4cb9b5069242979a0ccc065e95f537d5a71a9c0ea57bace08ed17361eedc835a"
     end
 
     on_linux do
       on_arm do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.73/overbridge-v2026.12.73-aarch64-linux.tar.gz"
-        sha256 "f711dd4cac89be28f86c196969388f67d3d514434f860060763190937b64303e"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.74/overbridge-v2026.12.74-aarch64-linux.tar.gz"
+        sha256 "e057c08e70aa70e3eb220fbea365693884f47129900086c4c89abcbe543077c4"
       end
       on_intel do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.73/overbridge-v2026.12.73-x86_64-linux.tar.gz"
-        sha256 "b55b696bac9402c05b8ef3794994b8f058f92f6683dcf54b5eafb6fa84710713"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2026.12.74/overbridge-v2026.12.74-x86_64-linux.tar.gz"
+        sha256 "ec5c8debea1c195157a5ef637ba3bc481ed6379e083e30bfd21e063fd5504148"
       end
     end
   end
@@ -32,7 +32,6 @@ class Overbridge < Formula
   end
 
   depends_on "gh"
-  depends_on "tmux"
 
   def install
     if build.head?
@@ -50,6 +49,11 @@ class Overbridge < Formula
     else
       libexec.install Dir["*"]
     end
+    app = libexec/"Overbridge.app"
+    if build.head? && OS.mac?
+      system "packaging/macos/app.sh", libexec, libexec/"bin/ob-gui", "0.0.0"
+    end
+    inreplace app/"Contents/MacOS/Overbridge", "@BIN@", opt_bin if app.exist?
     dir = libexec
     dir = libexec/"bin" if build.head?
 
@@ -60,6 +64,11 @@ class Overbridge < Formula
   end
 
   def caveats
+    app = opt_libexec/"Overbridge.app"
+    app_note = if app.exist?
+      "\nFor Finder, Spotlight, Launchpad and the Dock, copy the app once:\n  cp -R #{app} /Applications/\n"
+    end
+
     <<~EOS
       Add to your shell profile, so generated hooks call the right command:
         export OVERBRIDGE_SELF=overbridge
@@ -69,6 +78,7 @@ class Overbridge < Formula
       fontconfig, freetype and Vulkan libraries.
       Intel Macs have no release archive: `brew install --HEAD overbridge` builds from source.
       A --HEAD install on Linux has no window.
+      #{app_note}
     EOS
   end
 
