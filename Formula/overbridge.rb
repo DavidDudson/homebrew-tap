@@ -7,18 +7,18 @@ class Overbridge < Formula
   stable do
     on_macos do
       depends_on arch: :arm64
-      url "https://github.com/DavidDudson/overbridge/releases/download/v2027.1.4/overbridge-v2027.1.4-aarch64-darwin.tar.gz"
-      sha256 "9008dedf2e3d78880ff18528e9724039017efa39ff3f2fd07c5f254decdb25a5"
+      url "https://github.com/DavidDudson/overbridge/releases/download/v2027.1.5/overbridge-v2027.1.5-aarch64-darwin.tar.gz"
+      sha256 "0ae158a47e3df328d6a290afaea61c754443b55fdbaac6c1540704a5cb1ddfc7"
     end
 
     on_linux do
       on_arm do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2027.1.4/overbridge-v2027.1.4-aarch64-linux.tar.gz"
-        sha256 "f95792f61da53f5a89d5ea99812f3213970d8ce57f15536542ad2b2df653d29f"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2027.1.5/overbridge-v2027.1.5-aarch64-linux.tar.gz"
+        sha256 "788b29fae8a07be3b774a94b62edd96b07f338cb8b8273ea0254afa5de11b540"
       end
       on_intel do
-        url "https://github.com/DavidDudson/overbridge/releases/download/v2027.1.4/overbridge-v2027.1.4-x86_64-linux.tar.gz"
-        sha256 "00102a8de4182fcb69f75a97f95fa9e3fcadbd51caef9416ec2111a6a341d2d8"
+        url "https://github.com/DavidDudson/overbridge/releases/download/v2027.1.5/overbridge-v2027.1.5-x86_64-linux.tar.gz"
+        sha256 "792bd2dd246478302d5081998ab60db9e6ac1226eb091f7c80bcd280f9ba5450"
       end
     end
   end
